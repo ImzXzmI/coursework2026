@@ -1,0 +1,603 @@
+/* Гарантия и обслуживание - улучшенная читаемость */
+.warranty-section {
+    padding: 4rem 1rem;
+    background: transparent;
+}
+
+.warranty-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.warranty-title {
+    color: #222;
+    font-weight: 600;
+    font-size: 2.4rem;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    line-height: 1.3;
+}
+
+/* Основная сетка гарантий */
+.warranty-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+}
+
+.warranty-card {
+    background: white;
+    border-radius: 8px;
+    padding: 2.5rem;
+    border: 1px solid #ddd;
+    transition: border-color 0.3s ease;
+    height: 100%;
+}
+
+.warranty-card:hover {
+    border-color: var(--dark-purple);
+}
+
+.warranty-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid rgba(128, 0, 128, 0.15);
+}
+
+.warranty-card-title {
+    color: #222;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.warranty-period,
+.warranty-service {
+    color: var(--dark-purple);
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--dark-purple);
+    border-radius: 4px;
+    background: rgba(128, 0, 128, 0.08);
+}
+
+.warranty-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.warranty-card-description {
+    color: #333;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin: 0;
+    font-weight: 400;
+}
+
+.warranty-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.benefit-item {
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--dark-purple);
+}
+
+.benefit-title {
+    color: #222;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.benefit-item p {
+    color: #444;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Условия гарантии */
+.warranty-conditions {
+    background: white;
+    border-radius: 8px;
+    padding: 3rem;
+    border: 1px solid #ddd;
+    margin-bottom: 3rem;
+}
+
+.conditions-title {
+    color: #222;
+    font-weight: 600;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid rgba(128, 0, 128, 0.15);
+}
+
+.conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.condition-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.condition-title {
+    color: var(--dark-purple);
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(128, 0, 128, 0.2);
+}
+
+.condition-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.condition-content p {
+    color: #444;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Контактная информация */
+.warranty-contact {
+    text-align: center;
+    padding: 2rem;
+    border-top: 2px solid #ddd;
+    margin-top: 3rem;
+    background: rgba(128, 0, 128, 0.03);
+    border-radius: 8px;
+}
+
+.contact-text {
+    color: #333;
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .warranty-grid {
+        gap: 2rem;
+    }
+    
+    .conditions-grid {
+        gap: 2rem;
+    }
+    
+    .warranty-card {
+        padding: 2rem;
+    }
+    
+    .warranty-conditions {
+        padding: 2.5rem;
+    }
+    
+    .warranty-title {
+        font-size: 2.2rem;
+    }
+    
+    .warranty-card-title {
+        font-size: 1.5rem;
+    }
+    
+    .conditions-title {
+        font-size: 1.6rem;
+    }
+    
+    .condition-title {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .warranty-section {
+        padding: 3rem 0.5rem;
+    }
+    
+    .warranty-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .conditions-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .warranty-title {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .warranty-card-title {
+        font-size: 1.4rem;
+    }
+    
+    .conditions-title {
+        font-size: 1.5rem;
+    }
+    
+    .condition-title {
+        font-size: 1.3rem;
+    }
+    
+    .warranty-card-description {
+        font-size: 1.1rem;
+    }
+    
+    .benefit-item p,
+    .condition-content p {
+        font-size: 1.1rem;
+    }
+    
+    .contact-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .warranty-container {
+        padding: 0 0.5rem;
+    }
+    
+    .warranty-card {
+        padding: 1.75rem;
+    }
+    
+    .warranty-conditions {
+        padding: 2rem;
+    }
+    
+    .warranty-header {
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .warranty-period,
+    .warranty-service {
+        align-self: flex-start;
+        font-size: 1.1rem;
+        padding: 0.4rem 1rem;
+    }
+    
+    .warranty-title {
+        font-size: 1.8rem;
+    }
+    
+    .warranty-card-title {
+        font-size: 1.3rem;
+    }
+    
+    .conditions-title {
+        font-size: 1.4rem;
+    }
+    
+    .condition-title {
+        font-size: 1.2rem;
+    }
+    
+    .warranty-card-description,
+    .benefit-item p,
+    .condition-content p {
+        font-size: 1.05rem;
+    }
+    
+    .contact-text {
+        font-size: 1.05rem;
+    }
+}
+
+/* Улучшения контраста */
+.warranty-card-description,
+.benefit-item p,
+.condition-content p {
+    color: #444; /* Более темный серый вместо светлого */
+    text-align: left;
+}
+
+.warranty-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Улучшение межстрочного интервала для лучшей читаемости */
+.warranty-card-description,
+.benefit-item p,
+.condition-content p,
+.contact-text {
+    line-height: 1.7;
+}
+
+/* Увеличение межбуквенного интервала для заголовков */
+.warranty-title,
+.warranty-card-title,
+.conditions-title,
+.condition-title {
+    letter-spacing: 0.3px;
+}
+
+/* Контактная информация - дополненный блок */
+.warranty-contact {
+    text-align: center;
+    padding: 3rem;
+    border: 1px solid #ddd;
+    margin-top: 3rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.contact-header {
+    margin-bottom: 2.5rem;
+}
+
+.contact-title {
+    color: #222;
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.contact-subtitle {
+    color: #555;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.contact-method {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background: rgba(128, 0, 128, 0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(128, 0, 128, 0.1);
+    transition: all 0.3s ease;
+}
+
+.contact-method:hover {
+    border-color: var(--dark-purple);
+    background: rgba(128, 0, 128, 0.05);
+    transform: translateY(-2px);
+}
+
+.contact-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--dark-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.contact-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.contact-info {
+    flex: 1;
+    text-align: left;
+}
+
+.contact-label {
+    color: #666;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.contact-value {
+    color: #222;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.4;
+    display: block;
+}
+
+.contact-value:hover {
+    color: var(--dark-purple);
+    text-decoration: underline;
+}
+
+.contact-hours {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: rgba(128, 0, 128, 0.02);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(128, 0, 128, 0.08);
+}
+
+.hours-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(128, 0, 128, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-purple);
+}
+
+.hours-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.hours-info {
+    flex: 1;
+    text-align: left;
+}
+
+.hours-label {
+    color: #666;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.hours-value {
+    color: #222;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.contact-note {
+    padding: 1.5rem;
+    background: rgba(128, 0, 128, 0.03);
+    border-radius: 8px;
+    border-left: 4px solid var(--dark-purple);
+}
+
+.note-text {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0;
+    text-align: left;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .warranty-contact {
+        padding: 2rem 1.5rem;
+        margin-top: 2.5rem;
+    }
+    
+    .contact-details {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+    }
+    
+    .contact-title {
+        font-size: 1.6rem;
+    }
+    
+    .contact-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .contact-method {
+        padding: 1rem;
+    }
+    
+    .contact-icon,
+    .hours-icon {
+        width: 42px;
+        height: 42px;
+    }
+    
+    .contact-icon svg,
+    .hours-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .contact-value,
+    .hours-value {
+        font-size: 1.05rem;
+    }
+    
+    .contact-hours {
+        padding: 1.25rem;
+    }
+    
+    .contact-note {
+        padding: 1.25rem;
+    }
+    
+    .note-text {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .warranty-contact {
+        padding: 1.5rem 1rem;
+    }
+    
+    .contact-details {
+        gap: 1rem;
+    }
+    
+    .contact-method {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+        padding: 1.25rem 1rem;
+    }
+    
+    .contact-info {
+        text-align: center;
+    }
+    
+    .contact-hours {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    
+    .hours-info {
+        text-align: center;
+    }
+    
+    .contact-note {
+        text-align: center;
+    }
+    
+    .note-text {
+        text-align: center;
+    }
+    
+    .contact-icon,
+    .hours-icon {
+        margin: 0 auto;
+    }
+}
+

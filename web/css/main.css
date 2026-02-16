@@ -1,0 +1,221 @@
+/* =========================
+   ТЕМА И ПЕРЕМЕННЫЕ
+========================= */
+.soft-neutral-theme {
+    --neutral-light: #e9eaec;
+    --neutral-cream: #e9eaec;
+    --neutral-beige: #c8c0dc;
+
+    --neutral-taupe: #a99cbc;
+    --neutral-gray: #8576a8;
+    --neutral-dark: #4f3f6b;
+
+    --accent-rose: #c2a2cc;
+    --accent-sage: #9fb7cc;
+    --accent-lavender: #9f8fc7;
+
+    --text-primary: #1a1a1a;
+    --text-secondary: #2f2f2f;
+
+    --menu-purple: #4f3f6b;
+}
+
+/* =========================
+   RESET (чтобы не было белых полос)
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================
+   BODY
+========================= */
+body.soft-neutral-theme {
+    background: linear-gradient(135deg, var(--neutral-light), var(--neutral-cream));
+    color: var(--text-primary);
+    font-weight: 300;
+    line-height: 1.6;
+    margin: 0;
+    padding-top: 20px !important; /* 👈 УВЕЛИЧИЛ ОТСТУП (было 6px) */
+}
+
+
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar-soft-elegant {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: linear-gradient(135deg, var(--menu-purple), #5d4a7c);
+    border-bottom: 1px solid rgba(109, 90, 140, 0.3);
+    box-shadow: 0 2px 20px rgba(109, 90, 140, 0.1);
+    padding: 0.8rem 0;
+}
+
+/* =========================
+   BRAND
+========================= */
+.navbar-soft-elegant .navbar-brand {
+    color: #fff !important;
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-soft-elegant .navbar-brand:hover {
+    color: var(--neutral-cream) !important;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+.navbar-soft-elegant .nav-link {
+    color: #fff !important;
+    font-weight: 300;
+    padding: 0.7rem 1.2rem !important;
+    margin: 0 4px;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar-soft-elegant .nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.navbar-soft-elegant .nav-link:hover::before {
+    opacity: 1;
+}
+
+.navbar-soft-elegant .nav-link:hover {
+    color: var(--neutral-cream) !important;
+    transform: translateY(-1px);
+}
+
+.navbar-soft-elegant .nav-link.active {
+    color: var(--neutral-cream) !important;
+    font-weight: 400;
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+.btn-soft-logout {
+    color: #fff !important;
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 300;
+    transition: all 0.3s ease;
+}
+
+.btn-soft-logout:hover {
+    color: var(--neutral-cream) !important;
+    border-color: var(--neutral-cream) !important;
+    background: rgba(255,255,255,0.12) !important;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   MAIN CONTENT OFFSET
+========================= */
+.main-content-fixed {
+    padding-top: 76px; /* navbar + мини-зазор */
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.containerD {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .containerD { padding: 50px; }
+}
+
+@media (min-width: 1200px) {
+    .containerD { padding: 80px; }
+}
+
+@media (min-width: 1400px) {
+    .containerD { padding: 100px; }
+}
+
+/* =========================
+   CONTENT WRAPPER
+========================= */
+.content-wrapper {
+    background: linear-gradient(135deg, var(--neutral-light), var(--neutral-cream));
+    border: 1px solid rgba(212,196,237,0.5);
+    border-radius: 12px;
+    min-height: 400px;
+    animation: fadeInUp 0.5s ease;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer-soft {
+    background: linear-gradient(to right, var(--neutral-cream), var(--neutral-beige));
+    border-top: 1px solid rgba(109,90,140,0.2);
+    padding: 2rem 0;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+    .main-content-fixed { padding-top: 64px; }
+    .content-wrapper { min-height: 300px; }
+    .btn-soft-logout { width: 100%; margin-top: 0.5rem; }
+}
+/* =========================
+   LOGOUT BUTTON
+========================= */
+.btn-soft-logout {
+    color: #fff !important; /* текст белый */
+    background: rgba(0,0,0,0.25) !important; /* слегка тёмный фон для видимости */
+    border: 1px solid rgba(255,255,255,0.6) !important; /* белый бордер */
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 300;
+    transition: all 0.3s ease;
+}
+
+.btn-soft-logout:hover {
+    color: #fff !important; /* текст остаётся белым */
+    border-color: #fff !important; /* бордер белый */
+    background: rgba(0,0,0,0.45) !important; /* чуть темнее при наведении */
+    transform: translateY(-1px);
+}

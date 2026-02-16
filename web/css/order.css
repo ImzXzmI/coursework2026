@@ -1,0 +1,210 @@
+.cart-index .alert-info {
+    background: transparent;
+    color: #212529;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+.cart-index .alert-info strong {
+    font-size: 1.4rem;
+    color: #000000;
+}
+.cart-index .bg-light {
+    background: #f8f9fa !important;
+    border: 1px solid #dee2e6;
+    border-radius: 15px !important;
+}
+.cart-index .form-select-lg {
+    border-radius: 10px;
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+.cart-index .form-select-lg:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
+}
+.cart-index .form-label {
+    color: #495057;
+    font-size: 1.1rem;
+}
+.cart-index .item {
+    transition: transform 0.2s ease;
+}
+.cart-index .item:hover {
+    transform: translateX(5px);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .cart-index .alert-info {
+        font-size: 1.1rem !important;
+        padding: 0.75rem;
+        flex-wrap: wrap;
+    }
+    
+    .cart-index .alert-info i {
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+    }
+    
+    .cart-index .alert-info strong {
+        font-size: 1.2rem;
+        margin: 0 0.25rem;
+    }
+    
+    .cart-index .bg-light {
+        padding: 1rem !important;
+    }
+    
+    .cart-index .form-select-lg {
+        font-size: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .cart-index .form-label {
+        font-size: 1rem;
+    }
+    
+    .cart-index .item {
+        margin-bottom: 1rem;
+    }
+    
+    .cart-index .item:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .cart-index .alert-info {
+        font-size: 1rem !important;
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+    
+    .cart-index .alert-info i {
+        margin-bottom: 0.5rem;
+    }
+    
+    .cart-index .alert-info strong {
+        font-size: 1.1rem;
+    }
+    
+    .cart-index .bg-light {
+        border-radius: 10px !important;
+        padding: 0.75rem !important;
+    }
+}
+
+/* Админ панель - минималистичные стили */
+.admin-panel {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.admin-panel .admin-category-btn,
+.admin-panel .admin-product-btn {
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+    border: 1px solid;
+    background: transparent;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.admin-panel .admin-category-btn {
+    color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+.admin-panel .admin-category-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.admin-panel .admin-product-btn {
+    color: #10b981;
+    border-color: #10b981;
+}
+
+.admin-panel .admin-product-btn:hover {
+    background: #10b981;
+    color: white;
+}
+
+/* Сортировка */
+.sort-section {
+    margin: 20px 0;
+    padding: 15px 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.sort-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-right: 15px;
+    letter-spacing: 0.3px;
+}
+
+.sort-buttons {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sort-btn {
+    padding: 6px 16px;
+    background: transparent;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #4b5563;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.sort-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.sort-btn.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+}
+
+/* Мобилка */
+@media (max-width: 640px) {
+    .admin-panel {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .admin-panel .admin-category-btn,
+    .admin-panel .admin-product-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .sort-section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .sort-buttons {
+        display: flex;
+        width: 100%;
+    }
+    
+    .sort-btn {
+        flex: 1;
+        text-align: center;
+    }
+}

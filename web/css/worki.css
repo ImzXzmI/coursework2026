@@ -1,0 +1,850 @@
+/* Ассиметричная сетка галереи */
+.works-gallery {
+    padding: 2rem 1rem;
+}
+
+.gallery-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.gallery-title {
+    color: #1a1a1a;
+    font-weight: 300;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+.gallery-subtitle {
+    color: #666;
+    font-size: 1.3rem;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* Ассиметричная сетка */
+.gallery-grid-asymmetric {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    grid-template-rows: auto;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 550px;
+}
+
+/* Большие изображения по бокам */
+.gallery-item-large {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.left-large {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+.right-large {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
+/* Центральная колонка с тремя изображениями */
+.gallery-column-center {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+}
+
+.gallery-item-medium {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    flex: 1;
+}
+
+.top-medium {
+    flex: 1;
+}
+
+.middle-medium {
+    flex: 1.2;
+}
+
+.bottom-medium {
+    flex: 1;
+}
+
+/* Общие стили для изображений */
+.image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-item-large:hover .gallery-image,
+.gallery-item-medium:hover .gallery-image {
+    transform: scale(1.05);
+    filter: brightness(0.9);
+}
+
+/* Оверлей с кнопкой */
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item-large:hover .image-overlay,
+.gallery-item-medium:hover .image-overlay {
+    opacity: 1;
+}
+
+.view-item-btn {
+    background: white;
+    border: none;
+    color: #1a1a1a;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(20px);
+    opacity: 0;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-item-large:hover .view-item-btn,
+.gallery-item-medium:hover .view-item-btn {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.view-item-btn:hover {
+    background: #f8f8f8;
+    color: #8B4513;
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.view-item-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+    fill: currentColor;
+}
+
+.view-item-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* Кнопка просмотра всей коллекции */
+.gallery-footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+}
+
+.gallery-view-all {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #666;
+    padding: 1rem 2.8rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.gallery-view-all:hover {
+    border-color: #8B4513;
+    color: #8B4513;
+    background: rgba(139, 69, 19, 0.02);
+}
+
+.gallery-view-all svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-view-all:hover svg {
+    transform: rotate(45deg);
+}
+
+/* Примеры фоновых изображений */
+.work-1, .work-2, .work-3, .work-4, .work-5 { 
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .gallery-grid-asymmetric {
+        height: 480px;
+        grid-template-columns: 1.8fr 1fr 1.8fr;
+        gap: 0.8rem;
+    }
+    
+    .gallery-title {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-subtitle {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .gallery-grid-asymmetric {
+        height: 420px;
+        grid-template-columns: 1fr 0.8fr 1fr;
+        gap: 0.6rem;
+    }
+    
+    .gallery-title {
+        font-size: 2.3rem;
+    }
+    
+    .gallery-subtitle {
+        font-size: 1.15rem;
+    }
+    
+    .image-overlay {
+        padding: 1.5rem;
+    }
+    
+    .view-item-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .view-item-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* ========== УЛУЧШЕННАЯ МОБИЛЬНАЯ ВЕРСИЯ ========== */
+/* Сохраняем красивую асимметричную сетку даже на мобильных */
+
+/* Планшеты (вертикальная ориентация) */
+@media (max-width: 820px) {
+    .works-gallery {
+        padding: 1.5rem 0.75rem;
+    }
+    
+    /* Сохраняем 3-колоночную структуру, но делаем ее компактнее */
+    .gallery-grid-asymmetric {
+        display: grid;
+        grid-template-columns: 1.2fr 0.9fr 1.2fr;
+        grid-template-rows: auto;
+        height: 400px;
+        gap: 0.5rem;
+    }
+    
+    .gallery-title {
+        font-size: 2.2rem;
+    }
+    
+    .gallery-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .image-overlay {
+        padding: 1rem;
+    }
+    
+    .view-item-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .view-item-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    /* Декоративные линии скрываем на мобильных */
+    .gallery-grid-asymmetric::before,
+    .gallery-grid-asymmetric::after {
+        display: none;
+    }
+}
+
+/* Маленькие планшеты и большие телефоны (ландшафт) */
+@media (max-width: 768px) and (orientation: landscape) {
+    .gallery-grid-asymmetric {
+        grid-template-columns: 1.5fr 1fr 1.5fr;
+        height: 350px;
+    }
+    
+    .gallery-item-large {
+        height: 100%;
+    }
+    
+    .gallery-column-center {
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    .gallery-item-medium {
+        height: auto;
+    }
+}
+
+/* Телефоны (вертикальная ориентация) - сохраняем асимметрию */
+@media (max-width: 640px) {
+    .works-gallery {
+        padding: 1rem 0.5rem;
+    }
+    
+    .gallery-header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .gallery-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .gallery-subtitle {
+        font-size: 1rem;
+    }
+    
+    /* Сохраняем асимметричную сетку, но меняем расположение */
+    .gallery-grid-asymmetric {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        gap: 0.75rem;
+    }
+    
+    /* Верхний ряд: большое изображение слева + среднее справа */
+    .gallery-row-mobile {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 0.75rem;
+        height: 200px;
+    }
+    
+    /* Средний ряд: три изображения в ряд */
+    .gallery-row-mobile-medium {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        height: 150px;
+    }
+    
+    /* Нижний ряд: большое изображение на всю ширину */
+    .gallery-row-mobile-large {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        height: 250px;
+    }
+    
+    /* Применяем классы к существующим элементам */
+    .left-large {
+        grid-column: auto;
+        grid-row: auto;
+        height: 100%;
+    }
+    
+    .gallery-column-center {
+        display: contents; /* Ломаем колонку для мобильной перестройки */
+    }
+    
+    /* Перестраиваем элементы для мобильной сетки */
+    .gallery-item-large.left-large {
+        grid-column: 1 / 2;
+    }
+    
+    .gallery-item-medium.top-medium {
+        grid-column: 2 / 3;
+        height: 100%;
+    }
+    
+    /* Создаем контейнер для среднего ряда */
+    .mobile-medium-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin: 0.75rem 0;
+    }
+    
+    .gallery-item-medium.middle-medium,
+    .gallery-item-medium.bottom-medium {
+        height: 150px;
+    }
+    
+    .gallery-item-large.right-large {
+        height: 250px;
+        margin-top: 0.75rem;
+    }
+    
+    /* Альтернативный вариант - используем Grid с авторазмещением */
+    .gallery-grid-asymmetric-mobile {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: minmax(150px, auto);
+        gap: 0.75rem;
+    }
+    
+    /* Позиционируем элементы для создания асимметрии */
+    .gallery-item-large.left-large {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+        height: 220px;
+    }
+    
+    .gallery-item-medium.top-medium {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+        height: 180px;
+    }
+    
+    .gallery-item-medium.middle-medium {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+        height: 180px;
+    }
+    
+    .gallery-item-medium.bottom-medium {
+        grid-column: 1 / 3;
+        grid-row: 3 / 4;
+        height: 160px;
+    }
+    
+    .gallery-item-large.right-large {
+        grid-column: 1 / 3;
+        grid-row: 4 / 5;
+        height: 220px;
+    }
+    
+    /* Адаптируем кнопки */
+    .view-item-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .view-item-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .gallery-footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+    }
+    
+    .gallery-view-all {
+        width: 100%;
+        justify-content: center;
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Очень маленькие телефоны */
+@media (max-width: 480px) {
+    .gallery-grid-asymmetric-mobile {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-item-large.left-large {
+        grid-column: 1 / 2;
+        height: 200px;
+    }
+    
+    .gallery-item-medium.top-medium,
+    .gallery-item-medium.middle-medium {
+        grid-column: 1 / 2;
+        height: 160px;
+    }
+    
+    .gallery-item-medium.bottom-medium {
+        grid-column: 1 / 2;
+        height: 160px;
+    }
+    
+    .gallery-item-large.right-large {
+        grid-column: 1 / 2;
+        height: 200px;
+    }
+    
+    .gallery-title {
+        font-size: 1.8rem;
+    }
+    
+    .gallery-subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .view-item-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .view-item-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Декоративные линии только для десктопа */
+@media (min-width: 821px) {
+    .gallery-grid-asymmetric {
+        position: relative;
+    }
+    
+    .gallery-grid-asymmetric::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(33.33% + 0.5rem);
+        width: 1px;
+        background: linear-gradient(to bottom, 
+            transparent, 
+            rgba(139, 69, 19, 0.1),
+            transparent);
+        z-index: 1;
+        pointer-events: none;
+    }
+    
+    .gallery-grid-asymmetric::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: calc(33.33% + 0.5rem);
+        width: 1px;
+        background: linear-gradient(to bottom, 
+            transparent, 
+            rgba(139, 69, 19, 0.1),
+            transparent);
+        z-index: 1;
+        pointer-events: none;
+    }
+}
+
+/* Примеры фоновых изображений */
+.work-1 { 
+    background-image: url(/web/img/jw1.jpg); 
+}
+
+.work-2 { 
+    background-image: url(/web/img/jw2.jpg);
+}
+
+.work-3 { 
+    background-image: url(/web/img/jw3.jpg);
+}
+
+.work-4 { 
+    background-image: url(/web/img/jw4.jpg);
+}
+
+.work-5 { 
+    background-image: url(/web/img/jw5.jpg);
+}
+
+/* Улучшенный фокус для accessibility */
+.view-item-btn:focus-visible {
+    outline: 2px solid #8B4513;
+    outline-offset: 2px;
+}
+
+.gallery-view-all:focus-visible {
+    outline: 2px solid #8B4513;
+    outline-offset: 2px;
+}
+
+/* ========== МОБИЛЬНАЯ ВЕРСИЯ (до 768px) ========== */
+/* Сохраняем красивую асимметричную сетку */
+
+@media (max-width: 768px) {
+    .works-gallery {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .gallery-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .gallery-title {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .gallery-subtitle {
+        font-size: 1.1rem;
+    }
+
+    /* Асимметричная сетка для мобильных */
+    .gallery-grid-asymmetric {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Две колонки */
+        grid-auto-rows: minmax(auto, auto);
+        gap: 0.75rem;
+        height: auto;
+    }
+
+    /* Большое изображение слева (занимает 2 колонки) */
+    .gallery-item-large.left-large {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+        height: 220px;
+    }
+
+    /* Первое среднее изображение (слева) */
+    .gallery-item-medium.top-medium {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+        height: 140px;
+    }
+
+    /* Второе среднее изображение (справа) */
+    .gallery-item-medium.middle-medium {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+        height: 140px;
+    }
+
+    /* ТРЕТЬЕ СРЕДНЕЕ ИЗОБРАЖЕНИЕ СКРЫТО НА МОБИЛЬНЫХ */
+    .gallery-item-medium.bottom-medium {
+        display: none;
+    }
+
+    /* Большое изображение справа (занимает 2 колонки) */
+    .gallery-item-large.right-large {
+        grid-column: 1 / 3;
+        grid-row: 3 / 4;
+        height: 220px;
+    }
+
+    /* Скрываем старую колонку */
+    .gallery-column-center {
+        display: contents; /* Элементы внутри становятся прямыми детьми grid */
+    }
+
+    /* Стили для изображений */
+    .image-container {
+        width: 100%;
+        height: 100%;
+    }
+
+    .gallery-image {
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    /* Кнопки на мобильных всегда видны (лучше для touch) */
+    .image-overlay {
+        opacity: 1;
+        background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.4));
+        padding: 1rem;
+    }
+
+    .view-item-btn {
+        width: 44px;
+        height: 44px;
+        transform: translateY(0);
+        opacity: 1;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .view-item-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Кнопка просмотра всей коллекции */
+    .gallery-footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+    }
+
+    .gallery-view-all {
+        width: 100%;
+        justify-content: center;
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    /* Убираем декоративные линии на мобильных */
+    .gallery-grid-asymmetric::before,
+    .gallery-grid-asymmetric::after {
+        display: none;
+    }
+}
+
+/* ========== ОЧЕНЬ МАЛЕНЬКИЕ ТЕЛЕФОНЫ (до 480px) ========== */
+@media (max-width: 480px) {
+    .works-gallery {
+        padding: 1rem 0.5rem;
+    }
+
+    .gallery-title {
+        font-size: 1.8rem;
+    }
+
+    .gallery-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Переключаемся на одну колонку */
+    .gallery-grid-asymmetric {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    /* Все элементы занимают всю ширину */
+    .gallery-item-large.left-large,
+    .gallery-item-large.right-large,
+    .gallery-item-medium.top-medium,
+    .gallery-item-medium.middle-medium {
+        grid-column: 1 / 2;
+    }
+
+    /* ТРЕТЬЕ СРЕДНЕЕ ИЗОБРАЖЕНИЕ СКРЫТО */
+    .gallery-item-medium.bottom-medium {
+        display: none;
+    }
+
+    /* Распределяем по рядам */
+    .gallery-item-large.left-large {
+        grid-row: 1 / 2;
+        height: 220px;
+    }
+
+    .gallery-item-medium.top-medium {
+        grid-row: 2 / 3;
+        height: 120px;
+    }
+
+    .gallery-item-medium.middle-medium {
+        grid-row: 3 / 4;
+        height: 120px;
+    }
+
+    .gallery-item-large.right-large {
+        grid-row: 4 / 5;
+        height: 220px;
+    }
+
+    .view-item-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .view-item-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* ========== ПЛАНШЕТЫ (вертикальные, 768px - 820px) ========== */
+@media (min-width: 769px) and (max-width: 820px) {
+    .works-gallery {
+        padding: 2rem 1rem;
+    }
+
+    .gallery-title {
+        font-size: 2.4rem;
+    }
+
+    .gallery-subtitle {
+        font-size: 1.2rem;
+    }
+
+    /* Сохраняем десктопную сетку, но уменьшаем высоту */
+    .gallery-grid-asymmetric {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.5fr;
+        height: 450px;
+        gap: 0.75rem;
+    }
+
+    .gallery-column-center {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    /* На планшетах показываем все три средних изображения */
+    .gallery-item-medium.bottom-medium {
+        display: block;
+    }
+
+    .gallery-item-large {
+        height: 100%;
+    }
+
+    .gallery-item-medium {
+        height: 100%;
+    }
+
+    .view-item-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .view-item-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* ========== ДЕСКТОП (от 821px) ========== */
+@media (min-width: 821px) {
+    /* На десктопе показываем все три средних изображения */
+    .gallery-item-medium.bottom-medium {
+        display: block;
+    }
+}

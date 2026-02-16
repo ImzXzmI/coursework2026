@@ -1,0 +1,445 @@
+/* ===== Общий фон личного кабинета ===== */
+.order-index {
+    padding: 30px 20px;
+    color: #4f3f6b;
+    font-size: 18px;  /* Еще больше увеличен базовый шрифт */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ===== Кнопка "Любимые товары" — фиолетовая с белым текстом ===== */
+.order-index .btn-outline-success {
+    background: #4f3f6b;  /* Основной фиолетовый */
+    border: none;
+    color: #ffffff;  /* Белый текст */
+    font-weight: 600;
+    font-size: 18px;  /* Увеличен шрифт */
+    padding: 14px 28px;  /* Значительно увеличены отступы */
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(79, 63, 107, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.order-index .btn-outline-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 63, 107, 0.4);
+    background: #5d4a7c;  /* Чуть светлее при наведении */
+    color: #ffffff;
+}
+
+/* ===== Сортировка и фильтр ===== */
+.order-index .sort-section {
+    margin: 25px 0 30px;
+}
+
+.order-index .d-flex.align-items-baseline {
+    background: rgba(79, 63, 107, 0.05);
+    padding: 18px 22px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.order-index .toolbar a,
+.order-index .d-flex .d-flex a {  /* Ссылки сортировки */
+    color: #4f3f6b;
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.order-index .toolbar a:hover,
+.order-index .d-flex .d-flex a:hover {
+    color: #ffffff;
+    background: #4f3f6b;
+    text-decoration: none;
+}
+
+/* Текст "Сортировка:" и "Фильтр:" */
+.order-index .d-flex .d-flex > div,
+.order-index .d-flex.align-items-baseline > div:first-child {
+    color: #4f3f6b;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+/* Разделитель | */
+.order-index .d-flex .d-flex span.separator {
+    color: #4f3f6b;
+    font-size: 20px;
+    opacity: 0.5;
+    margin: 0 5px;
+}
+
+/* ===== Единственные белые блоки — карточки заказов ===== */
+.order-index .item {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px 32px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 32px rgba(79, 63, 107, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 18px;
+    border: 1px solid rgba(79, 63, 107, 0.1);
+}
+
+.order-index .item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(79, 63, 107, 0.25);
+}
+
+/* ===== Заголовки ===== */
+.order-index h3 {
+    font-weight: 700;
+    color: #4f3f6b;
+    margin-bottom: 25px;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.order-index h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: #4f3f6b;
+    border-radius: 2px;
+}
+
+/* ===== Фильтрация ===== */
+.order-index .toolbar,
+.order-index form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+/* поля ввода и select */
+.order-index input[type="text"],
+.order-index input[type="number"],
+.order-index input[type="date"],
+.order-index select {
+    background: #ffffff;
+    border: 2px solid rgba(79, 63, 107, 0.2);
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 17px;
+    color: #4f3f6b;
+    transition: all 0.25s ease;
+    min-width: 200px;
+}
+
+.order-index input::placeholder {
+    color: rgba(79, 63, 107, 0.5);
+    font-size: 17px;
+}
+
+.order-index input:focus,
+.order-index select:focus {
+    outline: none;
+    border-color: #4f3f6b;
+    box-shadow: 0 0 0 4px rgba(79, 63, 107, 0.15);
+    background: #ffffff;
+}
+
+/* ===== Кнопки фильтра ===== */
+.order-index .btn-primary {
+    background: #4f3f6b;
+    border: none;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(79, 63, 107, 0.25);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.order-index .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(79, 63, 107, 0.35);
+    background: #5d4a7c;
+}
+
+.order-index .btn-default,
+.order-index .btn-secondary {
+    background: transparent;
+    border: 2px solid #4f3f6b;
+    color: #4f3f6b;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.order-index .btn-default:hover,
+.order-index .btn-secondary:hover {
+    background: #4f3f6b;
+    color: #ffffff;
+}
+
+/* ===== Текст внутри карточек заказов ===== */
+.order-index .item p,
+.order-index .item div {
+    color: #4f3f6b;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* ===== Ссылки в карточках ===== */
+.order-index .item a:not(.btn) {
+    color: #4f3f6b;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.order-index .item a:not(.btn):hover {
+    color: #4f3f6b;
+    border-bottom-color: #4f3f6b;
+}
+
+/* ===== Номера заказов и важные данные ===== */
+.order-index .item strong,
+.order-index .item b {
+    color: #4f3f6b;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.order-index .order-number {
+    font-size: 22px;
+    font-weight: 700;
+    color: #4f3f6b;
+    margin-bottom: 15px;
+}
+
+.order-index .order-total {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4f3f6b;
+    background: rgba(79, 63, 107, 0.1);
+    padding: 10px 20px;
+    border-radius: 16px;
+    display: inline-block;
+}
+
+/* ===== Кнопки внутри карточек ===== */
+.order-index .item .btn {
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 12px 24px;
+    margin-right: 12px;
+    transition: all 0.25s ease;
+}
+
+.order-index .item .btn-primary {
+    background: #4f3f6b;
+    border: none;
+    color: #ffffff;
+}
+
+.order-index .item .btn-primary:hover {
+    background: #5d4a7c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 63, 107, 0.3);
+}
+
+.order-index .item .btn-outline-primary {
+    background: transparent;
+    border: 2px solid #4f3f6b;
+    color: #4f3f6b;
+}
+
+.order-index .item .btn-outline-primary:hover {
+    background: #4f3f6b;
+    color: #ffffff;
+}
+
+/* ===== Статус заказа ===== */
+.order-index .order-status {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 40px;
+    display: inline-block;
+}
+
+.order-index .status-new {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.order-index .status-processing {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.order-index .status-completed {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+/* ===== Дата заказа ===== */
+.order-index .order-date {
+    color: rgba(79, 63, 107, 0.7);
+    font-size: 17px;
+}
+
+/* ===== Пагинация ===== */
+.order-index .pagination {
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.order-index .pagination li a {
+    color: #4f3f6b;
+    font-size: 17px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    margin: 0 5px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.order-index .pagination li.active a {
+    background: #4f3f6b;
+    border-color: #4f3f6b;
+    color: #ffffff;
+}
+
+.order-index .pagination li a:hover {
+    border-color: #4f3f6b;
+    background: transparent;
+    color: #4f3f6b;
+}
+
+/* ===== Блок сортировки ===== */
+.order-index .sort-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+}
+
+.order-index .sort-label {
+    color: #4f3f6b;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.order-index .sort-links {
+    background: rgba(79, 63, 107, 0.05);
+    padding: 12px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(79, 63, 107, 0.1);
+}
+
+.order-index .sort-links a {
+    color: #4f3f6b;
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.order-index .sort-links a:hover {
+    background: #4f3f6b;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.order-index .sort-links a.active {
+    background: #4f3f6b;
+    color: #ffffff;
+}
+
+.order-index .separator {
+    color: #4f3f6b;
+    opacity: 0.3;
+    font-size: 18px;
+    font-weight: 300;
+    margin: 0 5px;
+}
+
+/* ===== Блок фильтра ===== */
+.order-index .filter-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-index .filter-label {
+    color: #4f3f6b;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.order-index .filter-form {
+    background: rgba(79, 63, 107, 0.05);
+    padding: 12px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(79, 63, 107, 0.1);
+}
+
+/* ===== Общий контейнер ===== */
+.order-index .d-flex.flex-wrap {
+    margin: 25px 0 30px;
+    gap: 20px;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+    .order-index .sort-block,
+    .order-index .filter-block {
+        width: 100%;
+    }
+    
+    .order-index .sort-links,
+    .order-index .filter-form {
+        width: 100%;
+    }
+    
+    .order-index .sort-links {
+        flex-wrap: wrap;
+    }
+}
+
+.btn-outline-primary.purple-outline {
+    color: #4f3f6b !important;
+    border-color: #4f3f6b !important;
+}
+
+.btn-outline-primary.purple-outline:hover {
+    color: #fff;
+    background-color: #4f3f6b !important;
+    border-color: #4f3f6b !important;
+}

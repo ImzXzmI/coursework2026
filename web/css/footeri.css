@@ -1,0 +1,161 @@
+/* Стили для футера с фиолетовым фоном */
+.footer-soft {
+    background: #4f3f6b; /* Ваш фиолетовый цвет */
+    padding: 3rem 0 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Стили для заголовков в футере */
+.footer-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #e9d8fd, #b794f4);
+    border-radius: 2px;
+}
+
+/* Стили для ссылок в футере */
+.footer-link {
+    position: relative;
+    color: #e9d8fd !important;
+    font-weight: 400;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 0.25rem 0;
+    opacity: 0.9;
+}
+
+/* Эффект подчеркивания при наведении */
+.footer-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #e9d8fd, #ffffff);
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff !important;
+    transform: translateX(5px);
+    opacity: 1;
+}
+
+.footer-link:hover::after {
+    width: 100%;
+}
+
+/* Контактная информация */
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e9d8fd;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.footer-contact-item:hover {
+    opacity: 1;
+}
+
+.footer-contact-item i {
+    width: 20px;
+    color: #e9d8fd;
+}
+
+/* Иконки соцсетей */
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    background: #ffffff;
+    color: #4f3f6b !important;
+    transform: translateY(-3px);
+}
+
+/* Текст copyright */
+.footer-copyright {
+    color: #e9d8fd;
+    font-size: 0.9rem;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* Часы работы */
+.working-hours {
+    color: #e9d8fd;
+    font-size: 0.95rem;
+}
+
+.working-hours p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.9;
+}
+
+.working-hours .day {
+    font-weight: 500;
+}
+
+.working-hours .time {
+    color: #ffffff;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .footer-soft {
+        padding: 2rem 0 1.5rem;
+    }
+    
+    .footer-title {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+    
+    .footer-link {
+        font-size: 0.95rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}

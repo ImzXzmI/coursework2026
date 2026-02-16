@@ -1,0 +1,341 @@
+/* ===============================
+   FULL-WIDTH СЛАЙДЕР БЕЗ ПОЛОС
+=============================== */
+
+.chainmail-carousel {
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* ===============================
+   ВЫСОТА СЛАЙДОВ
+=============================== */
+
+.chainmail-carousel .carousel-inner,
+.chainmail-carousel .carousel-item {
+    height: 480px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* ===============================
+   КАРТИНКА
+=============================== */
+
+.chainmail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: brightness(0.65); /* Мягкое затемнение */
+    transition: filter 0.5s ease;
+}
+
+.chainmail-img:hover {
+    filter: brightness(0.75);
+}
+
+/* ===============================
+   ТЕКСТ ПОВЕРХ - БЕЗ ФОНА!
+=============================== */
+
+.chainmail-caption {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    width: 80%;
+    max-width: 900px;
+}
+
+/* ===============================
+   КРАСИВОЕ ОФОРМЛЕНИЕ ТЕКСТА
+=============================== */
+
+.textCar {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.7); /* Только черная тень */
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.textCarSub {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #ffffff;
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+    margin-bottom: 0;
+    letter-spacing: 1px;
+    opacity: 0.95;
+}
+
+/* ===============================
+   ИНДИКАТОРЫ - БЕЗ ФИОЛЕТОВОГО
+=============================== */
+
+.chainmail-indicators button {
+    background-color: #ffffff !important;
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+    opacity: 0.5;
+    margin: 0 8px !important;
+    border: none !important;
+    transition: all 0.3s ease;
+}
+
+.chainmail-indicators .active {
+    opacity: 1;
+    transform: scale(1.2);
+    background-color: #ffffff !important;
+}
+
+/* ===============================
+   СТРЕЛКИ - НОРМАЛЬНЫЕ, БЕЗ ЦВЕТА
+=============================== */
+
+.chainmail-control {
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    z-index: 20;
+}
+
+.chainmail-control:hover {
+    opacity: 1;
+}
+
+/* Убираем всю фиолетовую ересь */
+.chainmail-control .carousel-control-prev-icon,
+.chainmail-control .carousel-control-next-icon {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+/* ===============================
+   ТОЛЬКО ЛЕГКОЕ ЗАТЕМНЕНИЕ (ГРАДИЕНТ)
+=============================== */
+
+.chainmail-item {
+    position: relative;
+}
+
+.chainmail-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.4) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.chainmail-caption {
+    z-index: 10;
+}
+
+/* ===============================
+   МОБИЛКА
+=============================== */
+
+@media (max-width: 768px) {
+    .chainmail-carousel .carousel-inner,
+    .chainmail-carousel .carousel-item {
+        height: 400px;
+    }
+
+    .chainmail-caption {
+        bottom: 15%;
+        width: 90%;
+    }
+
+    .textCar {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .textCarSub {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .chainmail-carousel .carousel-inner,
+    .chainmail-carousel .carousel-item {
+        height: 320px;
+    }
+
+    .textCar {
+        font-size: 1.4rem;
+    }
+
+    .textCarSub {
+        font-size: 1rem;
+    }
+}
+
+/* ===============================
+   СТРАХОВКА ОТ ГОРИЗОНТАЛЬНОГО СКРОЛЛА
+=============================== */
+
+html, body {
+    overflow-x: hidden;
+}
+
+/* ===============================
+   КРАСИВОЕ ОФОРМЛЕНИЕ ТЕКСТА
+=============================== */
+
+.textCar {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 4px 4px 20px rgba(0, 0, 0, 0.95), /* Основная тень сильнее */
+                 0 0 15px rgba(0, 0, 0, 0.8);      /* Дополнительное размытие */
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.textCarSub {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.95),
+                 0 0 10px rgba(0, 0, 0, 0.8);
+    margin-bottom: 0;
+    letter-spacing: 1px;
+    opacity: 0.95;
+}
+
+
+.hero-banner {
+    padding: 1.5rem 1rem 0.5rem 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: #1a1a1a;
+}
+
+.hero-accent {
+    color: #4f3f6b;
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+/* Легкое подчеркивание для акцента */
+.hero-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(155, 93, 229, 0.15);
+    border-radius: 3px;
+    z-index: -1;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #4f3f6b;
+    color: white;
+    padding: 0.9rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+    border: 2px solid #4f3f6b;
+    box-shadow: 0 4px 12px rgba(79, 63, 107, 0.25);
+}
+
+.hero-button:hover {
+    background: transparent;
+    color: #4f3f6b;
+    box-shadow: 0 6px 16px rgba(79, 63, 107, 0.3);
+}
+
+.button-arrow {
+    transition: transform 0.2s ease;
+    stroke-width: 2.5;
+}
+
+.hero-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .hero-banner {
+        padding: 1rem 1rem 0.2rem 1rem;
+    }
+    
+    .hero-title {
+        font-size: 1.6rem;
+        margin-bottom: 1.3rem;
+    }
+    
+    .hero-accent::after {
+        bottom: 2px;
+        height: 5px;
+    }
+    
+    .hero-button {
+        padding: 0.8rem 2.2rem;
+        font-size: 1.1rem;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.4rem;
+    }
+    
+    .hero-accent {
+        white-space: normal;
+    }
+    
+    .hero-button {
+        padding: 0.7rem 1.8rem;
+        font-size: 1rem;
+    }
+}

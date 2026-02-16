@@ -1,0 +1,22 @@
+/* Подключение локальных шрифтов */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Cormorant/Cormorant-Italic-VariableFont_wght.ttf');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+body.soft-neutral-theme {
+    font-family: 'Montserrat';
+    background: linear-gradient(135deg, var(--neutral-light), var(--neutral-cream));
+    color: var(--text-primary);
+    font-weight: 300;
+    line-height: 1.6;
+    font-size: 1.4em;
+    margin: 0;
+    padding-top: 20px !important;
+}
+
+/* Или если используете Google Fonts - просто раскомментируйте строку ниже */
+/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap'); */

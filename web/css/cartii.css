@@ -1,0 +1,199 @@
+/* =========================
+   ГАЛЕРЕЯ
+========================= */
+.product-view__gallery {
+    position: sticky;
+    top: 24px;
+}
+
+.product-view__main-image {
+    width: 100%;
+    height: 560px; /* увеличиваем фото */
+    object-fit: cover;
+    border-radius: 24px; /* скруглённые углы фото */
+    border: none; /* без белой подложки */
+    box-shadow: 0 8px 24px rgba(106, 13, 173, 0.2); /* мягкая фиолетовая тень */
+    transition: none; /* без движения */
+}
+
+/* Миниатюры */
+.product-view__thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.product-view__thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.2s ease;
+}
+
+.product-view__thumbnail.active {
+    border-color: #6a0dad;
+}
+
+/* =========================
+   БЛОК С ХАРАКТЕРИСТИКАМИ
+========================= */
+.product-view__details {
+    background: #ffffff;
+    padding: 36px;
+    border-radius: 24px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Заголовок */
+.product-view__specs-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 12px;
+}
+
+/* Список характеристик */
+.product-view__details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-view__details-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #f9f9f9;
+    font-size: 16px;
+    color: #444;
+}
+
+.product-view__details-list li span {
+    font-weight: 600;
+    color: #6a0dad;
+}
+
+/* Цена */
+.product-view__price-value {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: #6a0dad !important;
+}
+
+/* Описание */
+.product-view__description-value {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #555;
+}
+
+/* =========================
+   ДЕЙСТВИЯ
+========================= */
+.product-view__actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.product-view__add-to-cart {
+    flex: 1;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, #6a0dad, #8e2de2);
+    color: #fff;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 10px 28px rgba(106, 13, 173, 0.3);
+}
+
+.product-view__favorite-btn {
+    padding: 16px 24px;
+    background: #fff;
+    border-radius: 14px;
+    border: 2px solid #e5e5e5;
+    font-weight: 600;
+    color: #555;
+    transition: all 0.25s ease;
+}
+
+.product-view__favorite-btn:hover {
+    border-color: #6a0dad;
+    color: #6a0dad;
+    box-shadow: 0 6px 18px rgba(106, 13, 173, 0.15);
+}
+
+/* =========================
+   АДАПТИВ
+========================= */
+@media (max-width: 992px) {
+    .product-view__container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .product-view__gallery {
+        position: static;
+    }
+
+    .product-view__main-image {
+        height: 440px;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-view__main-image {
+        height: 320px;
+    }
+
+    .product-view__actions {
+        flex-direction: column;
+    }
+
+    .product-view__add-to-cart,
+    .product-view__favorite-btn {
+        width: 100%;
+    }
+}
+
+/* =========================
+   КОНТЕЙНЕР
+========================= */
+.product-view__container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* слева фото, справа детали */
+    gap: 50px;
+    align-items: start;
+}
+
+/* =========================
+   ГАЛЕРЕЯ
+========================= */
+.product-view__gallery {
+    width: 100%; /* занимает колонку слева */
+}
+
+.product-view__main-image {
+    width: 100%;       /* фото не растягивается за пределы колонки */
+    height: 560px;     /* фиксированная высота */
+    object-fit: cover; /* заполнение без искажений */
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 8px 24px rgba(106, 13, 173, 0.2);
+    display: block;
+}
+
